@@ -43,11 +43,3 @@ else:
     client = QdrantClient(path="image_store")
 
 print('Done!')
-
-search_query = input('Enter query:')
-query_embedding = model.encode(search_query, normalize_embeddings=True, device=device)
-
-results = client.query_points(collection_name='images', query=query_embedding, limit=5).points
-
-for r in results:
-    print(r.payload['path'])

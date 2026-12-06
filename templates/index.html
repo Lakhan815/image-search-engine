@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form method="post" action="/upload_image" enctype="multipart/form-data">
+      <input type="file" name="image_file" />
+      <input type="text" name="image_tags" />
+      <button type="submit">Upload</button>
+    </form>
+    <form method="post" action="/search_query">
+      <input type="text" name="query" />
+      <button type="submit">Search</button>
+    </form>
+    {% if results %} {% for r in results %}<img
+      src="/{{r}}"
+      width="300"
+    /><br />{%endfor%} {%endif%}
+  </body>
+</html>
